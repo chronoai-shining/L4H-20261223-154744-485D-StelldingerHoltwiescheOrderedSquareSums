@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "with p and p+6 prime",
+      "id": "both",
+      "lean_fragment": "p.Prime ∧ (p + 6).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k^2 = p + (p+6)",
+      "id": "sum",
+      "lean_fragment": "k ^ 2 = p + (p + 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then k = 2m and p = 2m^2 - 3",
+      "id": "parameter",
+      "lean_fragment": "∃ m : ℕ, k = 2 * m ∧ p + 3 = 2 * m ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2 * A086776(n) + 6",
+      "id": "lower",
+      "lean_fragment": "sixLower p ↔ sixSquare (2 * p + 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = sqrt(2 * A086776(n) + 6)",
+      "id": "lowerorder",
+      "lean_fragment": "sixRank sixLower p = sixRank sixSquare (2 * p + 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = sqrt(A401046(n))",
+      "id": "roots",
+      "lean_fragment": "sixRoot k ↔ sixSquare (k ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = sqrt(A401046(n))",
+      "id": "rootorder",
+      "lean_fragment": "sixRank sixRoot k = sixRank sixSquare (k ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)",
+      "id": "rank",
+      "lean_fragment": "((Finset.range (n + 1)).filter S).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5c678f36312f78f086b2755c9588782c9ca3a0c1",
+  "reading": {
+    "en": {
+      "contribution": "Each formula identifies the rank of a term as well as its value.",
+      "credit": "Peer Stelldinger and Anna Kathrin Holtwiesche give the parametrization. Alois P. Heinz relates the roots to Jason Earls’s smaller primes. Paolo Xausa gives the formula using the squares of Anna Kathrin Holtwiesche and Peer Stelldinger.",
+      "motivation": "What does each position in the three lists represent?",
+      "statement": "Let $R$ consist of all positive integers $k$ such that $k^2=p+(p+6)$ for some prime $p$ with $p+6$ prime. For every such representation there is a positive integer $m$ with $k=2m$ and $p=2m^2-3$.\n\nList in increasing order, without repetition, the roots in $R$, the smaller primes in such pairs and their square sums. Call the respective lists $a,b,c$ with indices starting at one. They have the same index set and at every existing index $n$,\n$$a(n)=\\sqrt{2b(n)+6}=\\sqrt{c(n)}.$$",
+      "title": "Matching the smaller primes, square sums and positive roots in order"
+    },
+    "zh": {
+      "contribution": "两条公式同时确定数值与所在位置。",
+      "credit": "Peer Stelldinger 和 Anna Kathrin Holtwiesche 给出参数式。Alois P. Heinz 指出平方根与 Jason Earls 的较小素数序列的关系。Paolo Xausa 给出与 Anna Kathrin Holtwiesche 和 Peer Stelldinger 的平方数序列对应的公式。",
+      "motivation": "三张数表的同一个位置如何对应？",
+      "statement": "设 $R$ 为所有能使 $k^2=p+(p+6)$ 成立的正整数 $k$ 组成的集合，其中 $p$ 和 $p+6$ 都是素数。对每个这样的表示，都存在正整数 $m$，使得 $k=2m$ 且 $p=2m^2-3$。\n\n将 $R$ 中的正整数、对应素数对中较小的素数、对应的两个素数之和分别去重并从小到大排列，依次记为 $a,b,c$，下标均从一开始。三列的下标集合相同，在每个已有的下标 $n$ 处都有\n$$a(n)=\\sqrt{2b(n)+6}=\\sqrt{c(n)}.$$",
+      "title": "较小素数、素数对之和与正平方根的逐项对应"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-154744-485D-StelldingerHoltwiescheOrderedSquareSums",
+  "review_scope": {
+    "boundary_cases": "No infinitude is assumed. Every qualifying square comes from a positive root and a unique lower prime. The first triple is four, five and sixteen.",
+    "correspondence": {
+      "conclusion": "The parameter formula and the two rank preserving correspondences.",
+      "correspondence": "The two membership equivalences identify the images. Counting members up to and including each argument expresses one based rank. The additive equation avoids truncated subtraction. No infinitude is assumed. Every qualifying square comes from a positive root and a unique lower prime. The first triple is four, five and sixteen.",
+      "definitions": "Use positive integer roots. The two primes may have other primes between them.",
+      "hypotheses": "Every representation and every existing position of the three lists.",
+      "reviewer": "site-review-gFPNBTr1mocLRjxdjZVSQNSkD5xslpGfCjsvAHNSQw4",
+      "scope": "No infinitude is assumed. Every qualifying square comes from a positive root and a unique lower prime. The first triple is four, five and sixteen.",
+      "source_statement": "Let $R$ consist of all positive integers $k$ such that $k^2=p+(p+6)$ for some prime $p$ with $p+6$ prime. For every such representation there is a positive integer $m$ with $k=2m$ and $p=2m^2-3$.\n\nList in increasing order, without repetition, the roots in $R$, the smaller primes in such pairs and their square sums. Call the respective lists $a,b,c$ with indices starting at one. They have the same index set and at every existing index $n$,\n$$a(n)=\\sqrt{2b(n)+6}=\\sqrt{c(n)}.$$"
+    },
+    "dependencies": "Natural numbers and primes. Additional definitions as stated in the file. The conditional item uses polynomial evaluation, residues, real logarithms and limits.",
+    "domains": "Use positive integer roots. The two primes may have other primes between them.",
+    "nonvacuity": "The primes five and eleven give root four. The next pair is forty seven and fifty three.",
+    "preparer": "site-publication-5c678f36312f78f086b2755c9588782c9ca3a0c1",
+    "reviewer": "site-review-gFPNBTr1mocLRjxdjZVSQNSkD5xslpGfCjsvAHNSQw4",
+    "source_sha256": "d920b5f8e50c1da4498cf5d62415fefd8ff5a3ef402ba4dcc5f65dd8e1f0461f",
+    "target_digest": "cde8749cea77a894f3c68e395749fee6b30a3acce5ab743c6cf25497e1895246"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peer Stelldinger",
+      "Anna Kathrin Holtwiesche",
+      "Alois P. Heinz",
+      "Paolo Xausa"
+    ],
+    "locator": "OEIS A401045, revision thirty eight, lines five and six and formulas on lines twelve and thirteen, termwise correspondence among roots, lower primes and squares.",
+    "path": "README.md",
+    "prior_credit": "Peer Stelldinger and Anna Kathrin Holtwiesche give the parametrization. Alois P. Heinz relates the roots to Jason Earls’s smaller primes. Paolo Xausa gives the formula using the squares of Anna Kathrin Holtwiesche and Peer Stelldinger.",
+    "revision": "5c678f36312f78f086b2755c9588782c9ca3a0c1",
+    "sha256": "d920b5f8e50c1da4498cf5d62415fefd8ff5a3ef402ba4dcc5f65dd8e1f0461f"
+  },
+  "source_digest": "d920b5f8e50c1da4498cf5d62415fefd8ff5a3ef402ba4dcc5f65dd8e1f0461f",
+  "sources": {
+    "README.md": {
+      "sha256": "d920b5f8e50c1da4498cf5d62415fefd8ff5a3ef402ba4dcc5f65dd8e1f0461f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\nimport Mathlib.Data.Nat.Prime.Basic\n\ndef sixRoot (k : ℕ) : Prop :=\n  ∃ p : ℕ, p.Prime ∧ (p + 6).Prime ∧ k ^ 2 = p + (p + 6)\n\ndef sixLower (p : ℕ) : Prop :=\n  p.Prime ∧ (p + 6).Prime ∧ ∃ k : ℕ, k ^ 2 = p + (p + 6)\n\ndef sixSquare (n : ℕ) : Prop :=\n  (∃ k : ℕ, n = k ^ 2) ∧ ∃ p : ℕ, p.Prime ∧ (p + 6).Prime ∧ n = p + (p + 6)\n\nnoncomputable def sixRank (S : ℕ → Prop) (n : ℕ) : ℕ := by\n  classical\n  exact ((Finset.range (n + 1)).filter S).card\n\ndef wishpool_target_prop : Prop :=\n  (∀ k p : ℕ, p.Prime → (p + 6).Prime → k ^ 2 = p + (p + 6) →\n    ∃ m : ℕ, k = 2 * m ∧ p + 3 = 2 * m ^ 2) ∧\n  (∀ k : ℕ, sixRoot k ↔ sixSquare (k ^ 2)) ∧\n  (∀ k : ℕ, sixRoot k → sixRank sixRoot k = sixRank sixSquare (k ^ 2)) ∧\n  (∀ p : ℕ, sixLower p ↔ sixSquare (2 * p + 6)) ∧\n  (∀ p : ℕ, sixLower p → sixRank sixLower p = sixRank sixSquare (2 * p + 6))\n",
+    "state": "preparing",
+    "target_digest": "cde8749cea77a894f3c68e395749fee6b30a3acce5ab743c6cf25497e1895246"
+  },
+  "target_id": "proposition"
+}
