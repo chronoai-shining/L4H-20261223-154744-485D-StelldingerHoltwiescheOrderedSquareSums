@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "cde8749cea77a894f3c68e395749fee6b30a3acce5ab743c6cf25497e1895246",
-      "source": {
-        "revision": "5c678f36312f78f086b2755c9588782c9ca3a0c1",
-        "path": "README.md",
-        "sha256": "d920b5f8e50c1da4498cf5d62415fefd8ff5a3ef402ba4dcc5f65dd8e1f0461f",
-        "authors": [
-          "Peer Stelldinger",
-          "Anna Kathrin Holtwiesche",
-          "Alois P. Heinz",
-          "Paolo Xausa"
-        ],
-        "locator": "OEIS A401045, revision thirty eight, lines five and six and formulas on lines twelve and thirteen, termwise correspondence among roots, lower primes and squares.",
-        "prior_credit": "Peer Stelldinger and Anna Kathrin Holtwiesche give the parametrization. Alois P. Heinz relates the roots to Jason Earls’s smaller primes. Paolo Xausa gives the formula using the squares of Anna Kathrin Holtwiesche and Peer Stelldinger."
-      },
       "reading": {
         "en": {
           "statement": "Let $R$ consist of all positive integers $k$ such that $k^2=p+(p+6)$ for some prime $p$ with $p+6$ prime. For every such representation there is a positive integer $m$ with $k=2m$ and $p=2m^2-3$.\n\nList in increasing order, without repetition, the roots in $R$, the smaller primes in such pairs and their square sums. Call the respective lists $a,b,c$ with indices starting at one. They have the same index set and at every existing index $n$,\n$$a(n)=\\sqrt{2b(n)+6}=\\sqrt{c(n)}.$$",
@@ -38,7 +23,46 @@
           "title": "较小素数、素数对之和与正平方根的逐项对应",
           "value": "两条公式同时确定数值与所在位置。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "No infinitude is assumed. Every qualifying square comes from a positive root and a unique lower prime. The first triple is four, five and sixteen.",
+        "correspondence": {
+          "conclusion": "The parameter formula and the two rank preserving correspondences.",
+          "correspondence": "The two membership equivalences identify the images. Counting members up to and including each argument expresses one based rank. The additive equation avoids truncated subtraction. No infinitude is assumed. Every qualifying square comes from a positive root and a unique lower prime. The first triple is four, five and sixteen.",
+          "definitions": "Use positive integer roots. The two primes may have other primes between them.",
+          "hypotheses": "Every representation and every existing position of the three lists.",
+          "reviewer": "site-review-gFPNBTr1mocLRjxdjZVSQNSkD5xslpGfCjsvAHNSQw4",
+          "scope": "No infinitude is assumed. Every qualifying square comes from a positive root and a unique lower prime. The first triple is four, five and sixteen.",
+          "source_statement": "Let $R$ consist of all positive integers $k$ such that $k^2=p+(p+6)$ for some prime $p$ with $p+6$ prime. For every such representation there is a positive integer $m$ with $k=2m$ and $p=2m^2-3$.\n\nList in increasing order, without repetition, the roots in $R$, the smaller primes in such pairs and their square sums. Call the respective lists $a,b,c$ with indices starting at one. They have the same index set and at every existing index $n$,\n$$a(n)=\\sqrt{2b(n)+6}=\\sqrt{c(n)}.$$"
+        },
+        "dependencies": "Natural numbers and primes. Additional definitions as stated in the file. The conditional item uses polynomial evaluation, residues, real logarithms and limits.",
+        "domains": "Use positive integer roots. The two primes may have other primes between them.",
+        "evidence": {
+          "audit_sha256": "9d5abf47aef4c5d90496c3e3af3fa4a3e41d22457c800037b955805f2908a9c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bed9eda935ca24e90e85ef7adcb9b83d68f59e963ff9cce1b8d33e90b9cf298d"
+        },
+        "nonvacuity": "The primes five and eleven give root four. The next pair is forty seven and fifty three.",
+        "preparer": "site-publication-5c678f36312f78f086b2755c9588782c9ca3a0c1",
+        "reviewer": "site-review-gFPNBTr1mocLRjxdjZVSQNSkD5xslpGfCjsvAHNSQw4",
+        "source_sha256": "d920b5f8e50c1da4498cf5d62415fefd8ff5a3ef402ba4dcc5f65dd8e1f0461f",
+        "target_digest": "cde8749cea77a894f3c68e395749fee6b30a3acce5ab743c6cf25497e1895246"
+      },
+      "source": {
+        "authors": [
+          "Peer Stelldinger",
+          "Anna Kathrin Holtwiesche",
+          "Alois P. Heinz",
+          "Paolo Xausa"
+        ],
+        "locator": "OEIS A401045, revision thirty eight, lines five and six and formulas on lines twelve and thirteen, termwise correspondence among roots, lower primes and squares.",
+        "path": "README.md",
+        "prior_credit": "Peer Stelldinger and Anna Kathrin Holtwiesche give the parametrization. Alois P. Heinz relates the roots to Jason Earls’s smaller primes. Paolo Xausa gives the formula using the squares of Anna Kathrin Holtwiesche and Peer Stelldinger.",
+        "revision": "5c678f36312f78f086b2755c9588782c9ca3a0c1",
+        "sha256": "d920b5f8e50c1da4498cf5d62415fefd8ff5a3ef402ba4dcc5f65dd8e1f0461f"
+      },
+      "state": "ready",
+      "target_digest": "cde8749cea77a894f3c68e395749fee6b30a3acce5ab743c6cf25497e1895246"
     }
   }
 }
